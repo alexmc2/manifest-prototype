@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap');
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4', ui-serif, Georgia, serif;
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-background: var(--background);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-input: var(--bg-input);
+  --color-bg-hover: var(--bg-hover);
+  --color-border: var(--border);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-primary-soft: var(--primary-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --animate-fade-up: fade-up 0.35s ease both;
+  --animate-slide-up: slide-up 0.3s ease both;
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: ease-out;
+}
+
+@layer base {
+  :root {
+    --background: #f4f5f8;
+    --bg-secondary: #ffffff;
+    --bg-card: #ffffff;
+    --bg-input: #f0f1f5;
+    --bg-hover: #f8fafc;
+    --border: #dde0ea;
+    --text-primary: #1a1d2b;
+    --text-secondary: #5c6378;
+    --text-muted: #8b92a8;
+    --primary: #ea580c;
+    --primary-soft: rgba(234, 88, 12, 0.09);
+    --primary-hover: #c2410c;
+    --danger: #d94545;
+    --danger-soft: rgba(217, 69, 69, 0.08);
+    --warning: #c98a20;
+    --warning-soft: rgba(201, 138, 32, 0.08);
+    --success: #1a9e86;
+    --success-soft: rgba(26, 158, 134, 0.08);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 8px 48px rgba(0, 0, 0, 0.1);
+    --primary-foreground: #ffffff;
+    --signature-ink: var(--text-primary);
+  }
+
+  html {
+    background: var(--background);
+  }
+
+  html.dark {
+    --background: #0f1117;
+    --bg-secondary: #181b24;
+    --bg-card: #1e2230;
+    --bg-input: #252a38;
+    --bg-hover: #2a3045;
+    --border: #2e3448;
+    --text-primary: #eef0f6;
+    --text-secondary: #8b92a8;
+    --text-muted: #5c6378;
+    --primary: #d97706;
+    --primary-soft: rgba(250, 119, 6, 0.08);
+    --primary-hover: #f59e0b;
+    --danger: #f06868;
+    --danger-soft: rgba(240, 104, 104, 0.12);
+    --warning: #f0b868;
+    --warning-soft: rgba(240, 184, 104, 0.12);
+    --success: #3ecfb2;
+    --success-soft: rgba(62, 207, 178, 0.12);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 8px 48px rgba(0, 0, 0, 0.4);
+    --primary-foreground: #ffffff;
+    --signature-ink: var(--text-primary);
+    background: var(--background);
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button,
+  [role='button'],
+  [role='option'],
+  a[href],
+  select,
+  summary,
+  [data-radix-collection-item],
+  input[type='button'],
+  input[type='checkbox'],
+  input[type='file'],
+  input[type='radio'],
+  input[type='reset'],
+  input[type='submit'] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  input:not([type]),
+  input[type='date'],
+  input[type='email'],
+  input[type='number'],
+  input[type='password'],
+  input[type='search'],
+  input[type='tel'],
+  input[type='text'],
+  input[type='url'],
+  textarea {
+    cursor: text;
+  }
+
+  .theme-switching *,
+  .theme-switching *::before,
+  .theme-switching *::after {
+    transition-duration: 0ms !important;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
